@@ -4,45 +4,247 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Генератор идей для постов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --ink: #0f1419;
+      --ink-soft: #3d4f5c;
+      --card: rgba(255, 255, 255, 0.78);
+      --card-border: rgba(255, 255, 255, 0.55);
+      --accent: #2563eb;
+      --accent-glow: rgba(37, 99, 235, 0.35);
+      --radius: 20px;
+    }
+
     * { box-sizing: border-box; }
+
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       margin: 0;
       min-height: 100vh;
+      font-family: "Manrope", system-ui, sans-serif;
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #f4f6f9;
-      color: #1a1a2e;
-      line-height: 1.5;
+      padding: 1.5rem;
     }
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(1200px 600px at 15% 20%, rgba(99, 102, 241, 0.45), transparent 55%),
+        radial-gradient(900px 500px at 85% 75%, rgba(14, 165, 233, 0.4), transparent 50%),
+        radial-gradient(700px 400px at 70% 10%, rgba(244, 114, 182, 0.28), transparent 45%),
+        linear-gradient(165deg, #0c1222 0%, #151b2e 40%, #1a1030 100%);
+      background-size: 200% 200%;
+      animation: bg-drift 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes bg-drift {
+      0% { background-position: 0% 30%, 100% 70%, 80% 0%, 0% 0%; }
+      100% { background-position: 100% 60%, 0% 40%, 20% 100%, 0% 0%; }
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.5;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .orb-a {
+      width: min(55vw, 420px);
+      height: min(55vw, 420px);
+      top: -10%;
+      left: -8%;
+      background: #6366f1;
+      animation: orb-float 14s ease-in-out infinite;
+    }
+
+    .orb-b {
+      width: min(45vw, 360px);
+      height: min(45vw, 360px);
+      bottom: -5%;
+      right: -10%;
+      background: #0ea5e9;
+      animation: orb-float 16s ease-in-out infinite reverse;
+    }
+
+    @keyframes orb-float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(30px, -24px) scale(1.08); }
+    }
+
     main {
-      background: #fff;
-      padding: 2rem 2.25rem;
-      border-radius: 12px;
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
-      max-width: 28rem;
-      width: calc(100% - 2rem);
+      width: 100%;
+      max-width: 26rem;
+      padding: 2rem 2rem 1.85rem;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.12) inset,
+        0 24px 48px -12px rgba(0, 0, 0, 0.35),
+        0 0 80px -20px var(--accent-glow);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      animation: card-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
+
+    @keyframes card-in {
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      animation: fade-slide 0.55s ease 0.05s both;
+    }
+
     h1 {
-      margin: 0 0 1.25rem;
-      font-size: 1.35rem;
-      font-weight: 600;
+      margin: 0 0 1.35rem;
+      font-size: clamp(1.35rem, 4vw, 1.55rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      animation: fade-slide 0.65s ease 0.14s both;
     }
+
+    .rule {
+      height: 3px;
+      width: 3rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), #a855f7);
+      margin-bottom: 1.35rem;
+      transform-origin: left center;
+      animation: rule-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+    }
+
+    @keyframes rule-grow {
+      from { transform: scaleX(0); opacity: 0; }
+      to { transform: scaleX(1); opacity: 1; }
+    }
+
+    @keyframes fade-slide {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     ul {
+      list-style: none;
       margin: 0;
-      padding-left: 1.25rem;
+      padding: 0;
     }
+
     li {
-      margin-bottom: 0.65rem;
+      position: relative;
+      padding: 0.85rem 0.85rem 0.85rem 2.65rem;
+      margin-bottom: 0.5rem;
+      border-radius: 12px;
+      color: var(--ink-soft);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+      animation: item-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
+
+    li:nth-child(1) { animation-delay: 0.45s; }
+    li:nth-child(2) { animation-delay: 0.58s; }
+    li:nth-child(3) { animation-delay: 0.71s; }
+
+    @keyframes item-in {
+      from {
+        opacity: 0;
+        transform: translateX(-14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    li::before {
+      content: "";
+      position: absolute;
+      left: 0.65rem;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      margin-top: -5px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #7c3aed);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    li:hover {
+      color: var(--ink);
+      background: rgba(37, 99, 235, 0.06);
+      transform: translateX(4px);
+    }
+
+    li:hover::before {
+      transform: scale(1.25);
+    }
+
     li:last-child { margin-bottom: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg,
+      .orb-a,
+      .orb-b {
+        animation: none;
+        background-size: auto;
+      }
+      main,
+      .eyebrow,
+      h1,
+      .rule,
+      li {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+      li:hover {
+        transform: none;
+      }
+    }
   </style>
 </head>
 <body>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
   <main>
+    <span class="eyebrow">Контент</span>
     <h1>Генератор идей для постов</h1>
+    <div class="rule" aria-hidden="true"></div>
     <ul>
       <li>5 идей постов для репетитора по математике</li>
       <li>3 идеи сторис на сегодня</li>
